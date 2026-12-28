@@ -1,6 +1,6 @@
 interface:
   display_name: "帮我说准"
-  short_description: "听懂你随口说的感觉和修改意见，理顺意思后直接回答或动手做"
-  default_prompt: "用 $ganjue 理顺我接下来的口语，直接按我的意思回答或处理，不用另发改写稿。"
+  short_description: "听懂你的口语、临时改口和模糊感受，保留关键限制，直接回答或动手做"
+  default_prompt: "用 $ganjue 听懂我接下来这段话，直接按我的意思处理。"
 policy:
   allow_implicit_invocation: true

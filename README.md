@@ -1,10 +1,12 @@
 # 帮我说准 · ganjue
 
+**你负责感受，我负责说准。**
+
 > “我想给人像打个光，脸上暗的那边，眼睛底下有一小块亮亮的三角形。衣服和背景都别动。”
 
 你不必先查到“伦勃朗光”这个词，才能把照片改成想要的样子。
 
-**帮我说准** 是一个给 Codex 用的中文 Skill。你照平时的说法描述画面、动作或感受。它结合上下文理解你想改什么、什么要保留，把这些要求直接用在回答或制作里。全程留在同一个对话里，无需复制一遍润色稿。
+**帮我说准** 是一个给 Codex 用的中文 Skill。你可以说得零碎，可以说到一半改口，也可以只说哪里感觉不对。它会结合当前对话，把你真正想说的意思用在回答、代写或修改里。全程在聊天里完成，不用再复制一遍润色稿。
 
 [下载 ganjue.zip](https://github.com/youranwang64-tech/ganjue/releases/latest/download/ganjue.zip) · [查看技能内容](skills/ganjue/SKILL.md) · [查看版本](https://github.com/youranwang64-tech/ganjue/releases)
 
@@ -35,24 +37,50 @@ $ganjue 我想找那种从斜上方看，整个游戏场景像摆在桌上的小
 | macOS 或 Linux 当前用户 | `~/.agents/skills/ganjue/SKILL.md` |
 | 只在某个项目中使用 | `项目根目录/.agents/skills/ganjue/SKILL.md` |
 
-保留同目录下的 `agents` 和 `references` 文件夹。若技能列表还没刷新，可重启 Codex。更多说明见 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills)。
+保留同目录下的 `agents`、`assets` 和 `references` 文件夹。若技能列表还没刷新，可重启 Codex。更多说明见 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills)。
 
 </details>
 
-## 它会怎么理解你的话
+<details>
+<summary>已经装过旧版，怎么更新？</summary>
+
+先备份你已经安装的 `ganjue` 目录，再把新版本解压到原来的位置。注意不要出现两层同名目录。保留你在旧版做过的个性化修改，检查后再合并。若是通过安装器安装，也可直接请 Codex 帮忙更新。
+
+```text
+请从 https://github.com/youranwang64-tech/ganjue/tree/main/skills/ganjue 更新我已安装的 ganjue。先备份旧版，保留我自己改过的内容，完成后验证能否识别。
+```
+
+</details>
+
+## 日常对话里试试
 
 | 你说 | 它会怎么处理 |
 | --- | --- |
-| “就刚才那张，把脸上那个小三角光打出来，衣服跟背景别动。” | 按伦勃朗光调整面部明暗，保留衣服和背景。 |
-| “手都停了，里面的东西怎么一下也定住了？我想再晃还能撞开。” | 让物体保留惯性，碰撞后逐渐停稳。再次摇晃时从当前的位置和速度接着动。 |
-| “角色跳起来有点飘。” | 先看已有的游戏或演示。还判断不出来时，只问一句“是落下来太慢，还是落地后还往前滑？” |
-| “这次先别改，帮我写成一句话给设计师。” | 只给你一句可以直接发给设计师的话，保留原稿。 |
+| “我可以周三前告诉他能不能做，别显得敷衍。” | 可以写成“这事我还得确认一下，周三前给你答复。”只承诺回信时间。 |
+| “从南门走，哎说反了，是北门。帮我跟家里说一声怎么走，给我一句话就行。” | 给一条只保留北门的消息，不擅自发出去。 |
+| “第一版挺好，借第二张的标题颜色，别的都别动。” | 以第一版为底，只借标题颜色，字体、布局和正文都保留。 |
+| “角色有点飘。起跳我喜欢，就是落地还滑老远。” | 把问题定位到落地后刹不住，别一上来就改跳跃高度。 |
+| “我刚说的后退一点，是音乐小点声。等会儿旁白出来再往后一点。” | 在这段对话里沿用你解释的意思，只在旁白出现时降低伴奏音量。 |
 
-## 里面有什么
+## 说不清时，可以看着比
 
-- [SKILL.md](skills/ganjue/SKILL.md) 说明怎样理解口语、保留限制、判断什么时候需要追问。
-- [游戏画面与手感](skills/ganjue/references/games.md) 覆盖微缩场景、视差滚动、惯性和打击反馈。
-- [光影与镜头](skills/ganjue/references/perception.md) 通过例子区分光束、亮边、柔光和镜头运动，也涉及声音与排版。
-- [openai.yaml](skills/ganjue/agents/openai.yaml) 提供显示名称和调用设置。
+同样一句“这张图柔一点”，有人想让影子边缘柔和，有人希望暗面亮些，还有人喜欢朦胧的画面。需要比较时，技能可以在对话里用这张图说明差别。
 
-这个 Skill 只包含 Markdown 和 YAML 文件。它在你发出消息后工作，不读取未发送的草稿，也不需要额外的应用或 API 密钥。实际绘图、编辑和运行项目仍取决于你在当前环境中可用的工具。
+![一只杯子的四种光影处理，比较原图、阴影柔化、低反差和失焦](skills/ganjue/assets/light.png)
+
+<details>
+<summary>动作不够顺，看看是起步、减速还是回弹的问题</summary>
+
+![等时间间隔下的匀速、减速、等待和越过目标后折返](skills/ganjue/assets/motion.png)
+
+</details>
+
+## 内容与边界
+
+- [核心规则](skills/ganjue/SKILL.md) 和 [Codex 调用设置](skills/ganjue/agents/openai.yaml)
+- [日常沟通](skills/ganjue/references/everyday.md) · [文字与版面](skills/ganjue/references/words-and-layout.md) · [游戏手感](skills/ganjue/references/games.md) · [光影与镜头](skills/ganjue/references/perception.md) · [声音、动画与交互](skills/ganjue/references/time-and-sound.md)
+- [30 个口语测试场景和检查重点](tests/scenarios.md)
+
+这个 Skill 随包提供中文说明、配置和两幅示意图，无需安装额外应用。它在你发出消息后工作，不读取输入框里的草稿，也不自行建立或上传个人词库。它能沿用当前上下文里你教过的说法。新对话能否接续，取决于当时可用的上下文。
+
+不同模型对同一句话可能有不同理解。自动匹配由所在客户端和模型决定。实际绘图、编辑、访问资料或运行项目仍需对应的工具和权限。
