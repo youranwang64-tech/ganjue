@@ -12,11 +12,37 @@
 
 ## 安装
 
-把这一行发给 Codex 即可。
+**想让长对话中途的补充也更容易被识别**，把下面这句话发给 Codex。它会安装技能，并在你的个人 `AGENTS.md` 里增加[一小段判断规则](skills/ganjue/references/long-chat.md)。这段规则在使用该个人配置的项目里都生效。
+
+```text
+$skill-installer 请安装 https://github.com/youranwang64-tech/ganjue/tree/main/skills/ganjue ，并开启长对话提醒。请先检查 references/long-chat.md，确认它只说明什么时候用 ganjue。先备份，再把这段规则合并到当前生效的个人 AGENTS.md，保留原内容，不重复添加，不改别的配置。
+```
+
+**只装技能，保持个人配置不变**，用这一句。
 
 ```text
 $skill-installer 请安装 https://github.com/youranwang64-tech/ganjue/tree/main/skills/ganjue
 ```
+
+## 长对话里，做到一半也可以补充
+
+> 我说不上来，转绞盘的时候想有点像放风筝。别让我一直盯着进度条。
+>
+> 其他几关也照这个意思想想。
+
+如果前面一直在讨论吊篮怎么过山谷，“像放风筝”可能指看绳子的松紧来把握时机。比如绳子稍松时能收一截，绷紧还硬转，篮子就开始摆。换到陶轮那一关，就让玩家看泥坯有没有偏心来调整转速。两关都让物件本身提示时机，操作依旧各有不同。
+
+### 已装技能，怎么补上长对话提醒？
+
+有些版本的 Codex 默认只把技能名和路径放进初始清单。为了让 Codex 在任务中途也能重新判断，可以在装好后把下面这段话发给它一次。
+
+```text
+请先检查已安装的 ganjue。把它的 references/long-chat.md 里的判断规则合并进我当前生效的个人 AGENTS.md。先备份，保留已有规则，同一段只保留一次。不要改其他配置。完成后告诉我生效范围。
+```
+
+也可直接[查看并复制这段规则](skills/ganjue/references/long-chat.md)。想只在某个项目用，就把它放进该项目根目录的 `AGENTS.md`。只选一个位置即可。安装包本身不会改任何设置。已打开的会话如果没有收到新规则，重新打开再试。要关闭提醒，删掉从 `<!-- ganjue:begin -->` 到 `<!-- ganjue:end -->` 的整段即可，技能还能手动调用。
+
+提醒只针对需要理解口语的消息。查一个数、原样抄一句或明确叫停，都直接按原要求处理。实际选择仍由客户端和模型决定。参见 [Codex 技能发现](https://learn.chatgpt.com/docs/build-skills) 和 [AGENTS.md 加载方式](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
 
 ## 不用先打技能名
 
@@ -101,7 +127,7 @@ $ganjue 我想找那种从斜上方看，整个游戏场景像摆在桌上的小
 
 - [核心规则](skills/ganjue/SKILL.md) 和 [Codex 调用设置](skills/ganjue/agents/openai.yaml)
 - [日常沟通](skills/ganjue/references/everyday.md) · [文字与版面](skills/ganjue/references/words-and-layout.md) · [游戏手感](skills/ganjue/references/games.md) · [光影与镜头](skills/ganjue/references/perception.md) · [声音、动画与交互](skills/ganjue/references/time-and-sound.md)
-- [30 个口语测试场景和检查重点](tests/scenarios.md) · [多轮修改与反例](tests/context.md) · [自动调用的测试方法](tests/activation.md)
+- [30 个口语测试场景和检查重点](tests/scenarios.md) · [多轮修改与反例](tests/context.md) · [自动调用的测试方法](tests/activation.md) · [长对话中途补充与反例](tests/long-chats.md)
 
 这个 Skill 随包提供中文说明、配置和两幅示意图，无需安装额外应用。它在你发出消息后工作，不读取输入框里的草稿，也不自行建立或上传个人词库。它能沿用当前上下文里你教过的说法。新对话能否接续，取决于当时可用的上下文。
 

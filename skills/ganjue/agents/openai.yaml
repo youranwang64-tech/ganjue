@@ -1,6 +1,6 @@
 interface:
   display_name: "帮我说准"
-  short_description: "把缺质感、塑料感、节奏不对等口语反馈变成具体修改，也听懂临时改口和前文要求"
+  short_description: "长对话里也听懂中途补充、临时改口和打比方，把说不清的质感、动作和节奏落到具体修改"
   default_prompt: "用 $ganjue 听懂我接下来这段话，直接按我的意思处理。"
 policy:
   allow_implicit_invocation: true
