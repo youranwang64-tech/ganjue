@@ -18,13 +18,23 @@
 $skill-installer 请安装 https://github.com/youranwang64-tech/ganjue/tree/main/skills/ganjue
 ```
 
-安装后，在下一条消息中试试这句。
+## 不用先打技能名
+
+安装后，打开有作品的项目，像平时一样发消息。比如在改一个小书店场景时说下面这句。
+
+> 杯子跟桌布怎么都亮得像打过蜡？上面那排小图标也有点假，能调自然些吗？
+
+**帮我说准** 会结合能看到的画面或项目文件，分别检查图标上的高光和各类材质的反光。可能需要保留瓷杯的釉光，让桌布呈现柔和的纤维感，同时收住图标多余的白边。看不到原图时，不能断言原因。
+
+在已经聊了几轮的项目里，也可以直接说“还是拖，想让动作踩着鼓点落下”或“换成紫色，哎，只换背景”。明确的机械操作照常处理，比如“把文件名改成 cover.png”。
+
+**想明确点名调用**，也可以在开头写 `$ganjue`。
 
 ```text
 $ganjue 我想找那种从斜上方看，整个游戏场景像摆在桌上的小模型的画风。这个叫什么？
 ```
 
-它会告诉你，“像桌上的小模型”通常叫**微缩景观风格（Diorama）**，从斜上方看叫**斜俯视**。平时可以直接说话，让 Codex 按需选用。想明确指定这个技能时，在消息前加 `$ganjue`。
+它会告诉你，“像桌上的小模型”通常叫**微缩景观风格（Diorama）**，从斜上方看叫**斜俯视**。自动选择由 Codex 决定。要核对某次有没有用上，可以查看该轮是否读取了 `ganjue/SKILL.md`。仅看回答是否专业，无法确认技能有没有介入。
 
 <details>
 <summary>手动安装 ZIP</summary>
@@ -91,7 +101,7 @@ $ganjue 我想找那种从斜上方看，整个游戏场景像摆在桌上的小
 
 - [核心规则](skills/ganjue/SKILL.md) 和 [Codex 调用设置](skills/ganjue/agents/openai.yaml)
 - [日常沟通](skills/ganjue/references/everyday.md) · [文字与版面](skills/ganjue/references/words-and-layout.md) · [游戏手感](skills/ganjue/references/games.md) · [光影与镜头](skills/ganjue/references/perception.md) · [声音、动画与交互](skills/ganjue/references/time-and-sound.md)
-- [30 个口语测试场景和检查重点](tests/scenarios.md) · [多轮修改与反例](tests/context.md)
+- [30 个口语测试场景和检查重点](tests/scenarios.md) · [多轮修改与反例](tests/context.md) · [自动调用的测试方法](tests/activation.md)
 
 这个 Skill 随包提供中文说明、配置和两幅示意图，无需安装额外应用。它在你发出消息后工作，不读取输入框里的草稿，也不自行建立或上传个人词库。它能沿用当前上下文里你教过的说法。新对话能否接续，取决于当时可用的上下文。
 
